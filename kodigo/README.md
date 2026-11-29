@@ -129,7 +129,7 @@ Kodigo gets its own companion app: a **web app**. Open it in the phone's browser
 | KD-04 | Clip-on adapter | PETG / TPU | Not designed | Puts Kodigo rail v1 onto the arm of ordinary glasses. |
 | KD-05 | Companion glasses frame | PETG | Designed v3 (`kd05.py`) | 50-20-140 round panto, open frame, keyhole bridge, top-corner 1.75 mm filament-pin hinges, Kodigo rail on the right arm. Snap-in nose saddle on 2 pegs: narrow/medium/wide × standard/low-bridge. |
 | KD-06 | Bracelet remote | PETG | Designed v1 (`kd06.py`) | Watch-style case on a standard 20 mm strap: 3 buttons, USB-C, slide switch, LiPo 502030 + TP4056 + ESP32-C3. Lid has a flush recess for a glued, resin-filled two-colour logo chip. |
-| KD-07 | Carrying case | PETG / PLA + TPU insert | Designed v2 (`kd07.py`) | Hinged box (1.75 mm filament pin), rubber-band eyelet lugs, TPU foam-style insert with pockets for the folded glasses, bracelet, spare nose pieces, USB-C coil and a placeholder module pocket. 80 x 40 mm resin-filled logo chip on the lid. |
+| KD-07 | Carrying case | PETG / PLA + TPU insert | Designed v3 (`kd07.py`), printed (A-D) | Hinged box (1.75 mm filament pin, 2.2 / 2.3 mm holes), eyelet lugs for rubber bands or the removable lock stud + knurled nut (E, F; M6 x 25), optional glue-on side handle (G), TPU foam-style insert with pockets for the folded glasses, bracelet, spare nose pieces, USB-C coil and a placeholder module pocket. 80 x 40 mm resin-filled logo chip on the lid. |
 
 ## Open questions
 

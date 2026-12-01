@@ -20,6 +20,10 @@ A wind-up automaton in the late-Victorian style: a young Filipina in a María Cl
 
 Her files will be posted here in `toybox/ines/` once each part is tested and complete. The eye parts go up after they're fitted to the real glass eyes.
 
+## In progress: E3 Tuka Apparatus
+
+An Ender 3 turned into a music-box strip punch, to punch the paper strip for Inés's music box. Designed, parts printing, not tested yet. Hook-up guide and logo are in [`toybox/tuka-apparatus/`](tuka-apparatus/). STLs follow once it works.
+
 ## Planning: De-Susi No. 2, Nena and Tonyo and the Dancing Bamboo
 
 Two young dancers doing the Tinikling, the bamboo dance of Leyte, while two kneeling pole-clappers beat out the rhythm (tap, tap, clap) with a pair of real bamboo poles that slide on hidden tracks.

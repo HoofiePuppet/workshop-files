@@ -88,7 +88,22 @@ All STLs are already oriented for printing. Full settings are in the [build guid
 | kw-12-logo-chip | 1 | Black base, filament change to green at 1.2 mm. |
 | kw-13-pod-saddle-S / M / L / XL | 1 | Pick one size, a bit flatter than your head (L is the default). |
 | kw-14-pod-arrow | 1 | Small arrow for the pod lid. |
-| kw-15-button-plunger | 1 | Cap for the mode button. |
+| kw-15-button-plunger | 1 | Cap for the mode button. Top edge softly rounded (0.5 mm). |
+
+## Carrying case (optional) — [`stl/`](stl/)
+
+A hinged case with a TPU insert that holds the goggles, battery pod and spares. The lid hinge pin is a piece of 1.75 mm filament (hinge holes are 2.6 mm so the pin slides in by hand). Print in PLA or PETG; the insert is TPU. Print-test status: designed, not yet print-tested.
+
+| File | Qty | Notes |
+|---|---|---|
+| kw-16a-case-base | 1 | Open side up. Two front lugs for the lid lock. |
+| kw-16b-case-lid | 1 | Printed top face down. |
+| kw-16c-tpu-insert | 1 | TPU. Goggles pocket, battery-pod pocket, cable ring and a spares pocket (68 x 64 x 20 mm). Sits 2.0 mm below the rim. |
+| kw-17a-lock-stud | 2 | Lid lock: stud goes up from underneath through both lugs, foot sits flat against the lug underside. Upright, foot on the bed, 0.12 mm layers. |
+| kw-17b-lock-nut | 2 | Lid lock: knurled thumb nut, flush with the top of the stud. Flat on the bed, 0.12 mm layers. |
+| kw-18-side-handle | 1 or 2 | Optional strap handle, glue it centred on a long side wall of the base (never the lid). Flat on the bed, no supports; epoxy or gel super glue. |
+
+The lock and handle never rise above the closed case, so it still sits flush. An inkless-printer info sticker (100 x 150 mm) can be stuck flat on the inside of the lid.
 
 ## Electronics (key numbers)
 

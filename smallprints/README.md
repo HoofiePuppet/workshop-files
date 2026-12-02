@@ -14,6 +14,7 @@ Small finished designs from Hoofie Puppet's Workshop: handy tools, fixes around 
 | [No-Moist](no-moist) | Rechargeable-desiccant box for hearing aid dryers (PETG / ABS only) |
 | [Laptop Stand](laptop-stand) | Holds a Dell (or similar) laptop upright |
 | [Paper Cutter](paper-cutter) | Desk-top paper guillotine for a standard 18 mm box-cutter blade, 4-piece base, locking lever (print-testing) |
+| [Spool Rack](spool-rack) | Stackable filament spool rack from 1-inch PVC pipe and one printed corner, 6 x 1 kg spools a level (untested) |
 | [Weather Forecasting Stone](weather-stone) | The classic joke weather station |
 
 ## For the cats

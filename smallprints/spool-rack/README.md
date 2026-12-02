@@ -23,8 +23,8 @@ Holes are sized for 1-inch PVC (33.4 mm outside diameter) plus 0.4 mm clearance.
 ## Pipe (1-inch PVC)
 | Pipe | Length | How many |
 |---|---|---|
-| LONG (spools sit on these) | 20 7/8 in (530 mm) | 2 per level |
-| SIDE (front to back) | 4 5/8 in (118 mm) | 2 per level |
-| UPRIGHT | 9 in (228 mm) | 4 between levels |
-| RUNNER (optional base) | 19 5/8 in (500 mm) | 2 in total |
+| LONG (spools sit on these) | 21 in (533 mm) | 2 per level |
+| SIDE (front to back) | 5 in (127 mm) | 2 per level |
+| UPRIGHT | 9 in (229 mm) | 4 between levels |
+| RUNNER (optional base) | 20 in (508 mm) | 2 in total |
 | BASE (optional base) | same as LONG | 2 in total |

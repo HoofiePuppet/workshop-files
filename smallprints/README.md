@@ -16,6 +16,7 @@ Small finished designs from Hoofie Puppet's Workshop: handy tools, fixes around 
 | [Paper Cutter](paper-cutter) | Desk-top paper guillotine for a standard 18 mm box-cutter blade, 4-piece base, locking lever (print-testing) |
 | [Spool Rack](spool-rack) | Stackable filament spool rack from 1-inch PVC pipe and one printed corner, 6 x 1 kg spools a level (untested) |
 | [Syringe Holder](syringe-holder) | Hangs two 5 ml and two 10 ml syringes over A/B drip cells, with snap bumps so they stay in (PETG) |
+| [Spool Tub](spool-tub) | Round thin-walled tub for one 1 kg spool with a see-through window cut from a plastic jug, about 105 g of PLA for the whole container (clear-coat it) |
 | [Weather Forecasting Stone](weather-stone) | The classic joke weather station |
 
 ## For the cats

@@ -37,14 +37,14 @@ The weights are worked out from the model volumes (PLA at 1.24 g/cm³), so your 
 | `spool-tub-window-bezel.stl` | 1 | The glue-on window frame. Print standing on its bottom edge, as the file comes. |
 | `spool-tub-window-stencil.stl` | 1 (optional) | Stencil for tracing the clear piece. |
 | `spool-tub-window-template-1to1.pdf` | optional | The same outline on paper at 1:1, with a 50 mm scale bar. Print at 100%. |
-| `spool-tub-label-sleeve.stl` | optional | Glue-on paper label sleeve, about 5.5 g. Print standing on its bottom edge, as the file comes. |
+| `spool-tub-label-sleeve.stl` | optional | Glue-on paper label sleeve, about 5.8 g. Print standing on its bottom edge, as the file comes. |
 
 ## Optional: label sleeve
 
-PLA, PETG and TPU spools in similar colours look alike through the window, so there is a small glue-on **label sleeve** (about **5.5 g** of PLA): a curved plate, 69 mm wide and 28 mm tall, with a 1 mm slot behind an open front. **The paper slides in from the side,** so the lid can stay on. No window and no clear plastic needed.
+PLA, PETG and TPU spools in similar colours look alike through the window, so there is a small glue-on **label sleeve** (about **5.8 g** of PLA): a curved plate, 69 mm wide and 30 mm tall, with a 1 mm slot behind an open front. **The paper slides in from the side,** so the lid can stay on. No window and no clear plastic needed.
 
 - **What goes in:** a paper or card slip about **22 x 60 mm**, written in pencil or marker, or a **9 mm label-maker strip** stuck on a scrap of card (two or three strips fit on one card). Slide it out and put in another to change it. Two small bumps near the open end hold it so it does not slide out when the tub is tipped.
-- **Print:** standing on its bottom edge, as the file comes. No supports, brim about 5 mm, same settings as the bezel. The only bridge is 1 mm wide.
+- **Print:** standing on its bottom edge, as the file comes. No supports (the roof over the slot is sloped, so there is no bridge), brim about 5 mm, same settings as the bezel.
 - **Glue:** E6000 or similar, after the clear coat, with the glue patch masked. Put it about **57 degrees round from the window, open end facing the window** (about 18 mm of wall is left between them to get a fingernail in), with its bottom edge 24 mm above the tub floor. Test-fit your slip in the dry sleeve before gluing.
 
 ## Print settings

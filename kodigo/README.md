@@ -130,6 +130,7 @@ Kodigo gets its own companion app: a **web app**. Open it in the phone's browser
 | KD-05 | Companion glasses frame | PETG | Designed v3 (`kd05.py`) | 50-20-140 round panto, open frame, keyhole bridge, top-corner 1.75 mm filament-pin hinges, Kodigo rail on the right arm. Snap-in nose saddle on 2 pegs: narrow/medium/wide × standard/low-bridge. |
 | KD-06 | Bracelet remote | PETG | Designed v1 (`kd06.py`) | Watch-style case on a standard 20 mm strap: 3 buttons, USB-C, slide switch, LiPo 502030 + TP4056 + ESP32-C3. Lid has a flush recess for a glued, resin-filled two-colour logo chip. |
 | KD-07 | Carrying case | PETG / PLA + TPU insert | Designed v2 (`kd07.py`) | Hinged box (1.75 mm filament pin), rubber-band eyelet lugs, TPU foam-style insert with pockets for the folded glasses, bracelet, spare nose pieces, USB-C coil and a placeholder module pocket. 80 x 40 mm resin-filled logo chip on the lid. |
+| JIG | Acrylic scoring jig (shop tool) | PETG / PLA | Designed v1 (`cad/scorejig/score_jig.py`, STLs in `stl/scorejig/`) | Holds a 32 x 1 mm steel ruler at 25 or 35 mm from the sheet edge to score and snap 1.5 mm acrylic into 25 x 35 mm splitter pieces (8 per 4" sheet). Base x1, clamp bar x2, spacer x2. Hardware: 2 x M3 x 16 bolts + 2 x M3 nuts, optional 2 x M3 washers, optional 4 x 4 x 20 mm countersunk wood screws. Guide: `Kodigo-Acrylic-Scoring-Jig-Guide.pdf`. |
 
 ## Open questions
 

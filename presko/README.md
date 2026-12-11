@@ -54,7 +54,7 @@ The full list, with sizes, quantities and search phrases, is in **[bill-of-mater
 
 - **Fan:** 120 × 120 × 25 mm (12025), 12 V DC, **ball bearing**, under 0.5 A. Avoid "oil" or "sleeve" bearings: water kills them. Waterproofed with conformal coating on the motor board.
 - **Pump:** small 12 V submersible. It must pass the 42 × 44 mm hatch and be under 42 mm tall.
-- **Flow indicator:** inline paddle wheel (clear housing, white or light paddle), 8 mm hose.
+- **Flow indicator:** inline paddle wheel (clear housing, see-through back, fluorescent paddle), 8 mm hose.
 - **Cooling pad:** cut to fit the cassette.
 - **Metal screens:** stainless or aluminium mesh for the front window and the side vent (templates 16 and 17 give the shape).
 - **Electronics:** controller board, 12 → 5 V buck converter, MOSFET drivers, two SS49E hall sensors (flow wheel and fan rotor), water level sensor, MTS-102 ON-OFF toggle, 5 mm LED, 2 A add-a-fuse, 3-core cable, PG7 cable gland, 3-pin waterproof plug.

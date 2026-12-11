@@ -11,8 +11,8 @@ The air side. Bare 120 mm fan, no louvered housing.
 | Part | Qty | What it is for / notes | Search for |
 |---|---|---|---|
 | 12025 DC fan, 12 V, dual ball bearing (120 x 120 x 25 mm) | 1 (~P280) | Bare square fan, hole spacing 105 mm, under 0.5 A, 2-wire. Ball bearing only (no sleeve/oil bearing, it dies in heat). It is a bare fan, so waterproof it yourself: conformal coating on the motor board, adhesive-lined heat shrink on the soldered wires. Check the depth and hole spacing when it arrives (the 4 fan screws assume 25 mm). | `Quiet 12025 12V 12cm dual ball bearing` |
-| Evaporative cooler pad media (aspen wood wool or cellulose honeycomb) | 1 sheet (~P250-600) | The wet 'sponge'. Cut to fit the pad cassette (about 158-192 mm long, 112 mm wide, 82 mm tall; measure your printed cassette first). Aspen wood wool (excelsior) is the classic swamp-cooler pad. Cellulose honeycomb (CELdek style) lasts longer. Do NOT use ordinary kitchen sponge: it goes slimy and smells. | `evaporative cooler pad aspen wood wool` |
-| Spare pad piece (same media) | 1 | Pads get scaled and grubby. Cut a second piece now so you can swap it. | |
+| Evaporative cooling pad: cellulose honeycomb 'water curtain paper', 5090 type, 5 cm thick | 1 slab (78 x 50 x 5 cm) (~P620 + shipping) | The wet 'sponge'. One slab makes about 10 pads. Cut a round disc about 144 mm across with the bottom edge cut flat (about 112 mm tall), and trim the thickness to about 40 mm (the cassette has about 44 mm in front of the rear grille). A fine-tooth saw or a bread knife works. 5090 = 5 mm flutes: cools better but pushes back on a small fan. 7090 = 7 mm flutes: easier for the fan, cools a little less. Do NOT use ordinary kitchen sponge: it goes slimy and smells. | `water curtain paper evaporative cooling pad 5090` |
+| Spare pad piece (same media) | 1 | Pads get scaled and grubby. Cut a second piece now so you can swap it. |  |
 
 ## Water loop
 
@@ -63,7 +63,7 @@ From the car fuse box to the cooler.
 | Ring terminal, 6 mm hole | 2 (~P30) | Ground to a chassis bolt. | `ring terminal 6mm` |
 | Heat shrink, adhesive-lined (3:1), assorted | 1 set (~P150) | On the fan wire joints and the cable ends. Must be the glue-lined kind. | `adhesive lined heat shrink 3:1` |
 | Zip ties, UV black, 100 and 150 mm | 1 pack (~P60) | Hose, cable, strain relief. | `UV resistant black cable ties` |
-| Solder 0.8 mm (60/40 or lead-free) and flux | you have | Any decent iron is fine. | |
+| Solder 0.8 mm (60/40 or lead-free) and flux | you have | Any decent iron is fine. |  |
 
 ## Screws, nuts and inserts
 
@@ -92,7 +92,7 @@ Screens, gaskets and the leak-proof bits.
 | Part | Qty | What it is for / notes | Search for |
 |---|---|---|---|
 | Stainless steel mesh, fine woven (insect screen / speaker grille), about 0.4-0.5 mm thick | 2 pieces, about 200 x 200 mm (~P150) | Front screen (template 16) and the 191 x 42 mm side vent (template 17). Stainless is best; aluminium insect screen also works. Fine enough to stop bugs, open enough for air. Cut with tin snips. | `stainless steel mesh 40 mesh woven` |
-| Lid seal cord for the control box groove | 1 m | Use leftover TPU filament printed as a cord, or round 2 mm silicone cord. It squashes into the lid groove as the seal. | |
+| Lid seal cord for the control box groove | 1 m | Use leftover TPU filament printed as a cord, or round 2 mm silicone cord. It squashes into the lid groove as the seal. |  |
 | 2-part epoxy, 5-minute (clear) | 1 (~P80) | Glues the mesh to the bezel land, magnets, fixed leaks. AB glue. | `epoxy AB glue 5 minutes clear` |
 | Super glue (CA), medium + accelerator spray | 1 + 1 (~P100) | Chip glue, O-ring cord joins, quick tacks. Not for the mesh. | `CA glue accelerator spray` |
 | Neutral-cure silicone sealant (clear, NOT acetic) | 1 tube (~P180) | Waterproofing around the fan and the odd gap. Label must say 'neutral cure' or 'for electronics' / aquarium safe. | `neutral cure silicone sealant clear` |

@@ -50,6 +50,8 @@ Print orientation, walls, infill and notes for **every** part are on pages 3–4
 
 ## Bought parts (main ones)
 
+The full list, with sizes, quantities and search phrases, is in **[bill-of-materials.md](bill-of-materials.md)** (and on pages 3-6 of the manual).
+
 - **Fan:** 120 × 120 × 25 mm (12025), 12 V DC, **ball bearing**, under 0.5 A. Avoid "oil" or "sleeve" bearings: water kills them. Waterproofed with conformal coating on the motor board.
 - **Pump:** small 12 V submersible. It must pass the 42 × 44 mm hatch and be under 34 mm tall.
 - **Flow indicator:** inline paddle wheel (clear housing, red paddle), 8 mm hose.

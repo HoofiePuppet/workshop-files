@@ -70,9 +70,10 @@ Stainless where it can get wet. Buy a spare pack of each screw.
 
 | Part | Qty | What it is for / notes | Search for |
 |---|---|---|---|
-| Brass heat-set inserts, M4, 5.6 mm hole, 6 mm long (knurled) | 16 (+4) (~P3 each) | 12 radial in the spigot rings + 4 in the fan standoffs. Push in hot with your iron tip (an 80 W iron works). | `heat set insert M4 knurled brass` |
+| Brass heat-set inserts, M4, 5.6 mm hole, 6 mm long (knurled) | 4 (+2) (~P3 each) | 4 in the fan standoffs, in the front plate. Push in hot with your iron tip (an 80 W iron works). | `heat set insert M4 knurled brass` |
+| Nut M4, stainless, standard (7 mm across flats, 3.2 mm thick) | 12 (+4) (~P1 each) | Cap-to-body joints: slide each nut into its slot on the end face of the body spigots before the cap goes on. Tape over the slot mouth until the screw is in. | `M4 hex nut stainless 304` |
 | Brass heat-set inserts, M3, 4.0 mm hole, 5 mm long (knurled) | 15 (+5) (~P2 each) | 4 box floor + 4 box lid + 5 screen retainer + 2 dash pod. | `heat set insert M3 knurled brass` |
-| Screw M4 x 10 mm, countersunk (flat head), stainless A2 | 12 (+4) (~P3 each) | Cap-to-body joints (Phillips or Torx). | `M4x10 flat head screw stainless 304` |
+| Screw M4 x 10 mm, countersunk (flat head), stainless A2 | 12 (+4) (~P3 each) | Cap-to-body joints, into the captive nuts in the body (Phillips or Torx). | `M4x10 flat head screw stainless 304` |
 | Cup / finishing washer for M4 (countersunk washer), stainless | 12 (+4) (~P3 each) | Sits under each cap screw head. Also called 'cup washer' or 'finishing washer'. | `M4 countersunk finishing washer stainless` |
 | Screw M4 x 45 mm, pan head, stainless | 4 (~P5 each) | Fan screws, through the fan and the printed spacers into the standoff inserts. CHECK against the real fan depth. | `M4x45 pan head screw stainless` |
 | Screw M3 x 12 mm, countersunk, stainless | 3 (+2) (~P2 each) | Flow-indicator clamp dogs. | `M3x12 flat head screw stainless` |

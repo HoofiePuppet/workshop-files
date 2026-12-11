@@ -58,7 +58,7 @@ The full list, with sizes, quantities and search phrases, is in **[bill-of-mater
 - **Cooling pad:** cut to fit the cassette.
 - **Metal screens:** stainless or aluminium mesh for the front window and the side vent (templates 16 and 17 give the shape).
 - **Electronics:** controller board, 12 → 5 V buck converter, MOSFET drivers, two SS49E hall sensors (flow wheel and fan rotor), water level sensor, MTS-102 ON-OFF toggle, 5 mm LED, 2 A add-a-fuse, 3-core cable, PG7 cable gland, 3-pin waterproof plug.
-- **Hardware:** M3 and M4 brass heat-set inserts, stainless screws, 8 mm ID silicone hose and clamps, O-ring cord.
+- **Hardware:** M3 and M4 brass heat-set inserts (M4 only for the fan), M4 stainless nuts for the cap screws, stainless screws, 8 mm ID silicone hose and clamps, O-ring cord.
 
 ## Window frame
 

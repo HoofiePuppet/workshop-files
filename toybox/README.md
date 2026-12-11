@@ -22,7 +22,7 @@ Her files will be posted here in `toybox/ines/` once each part is tested and com
 
 ## In progress: E3 Tuka Apparatus
 
-An Ender 3 turned into a music-box strip punch, to punch the paper strip for Inés's music box. Designed, parts printing, not tested yet. Hook-up guide and logo are in [`toybox/tuka-apparatus/`](tuka-apparatus/). STLs follow once it works.
+An Ender 3 turned into a music-box strip punch, to punch the paper strip for Inés's music box. Electronics modified, punch head sized for the real punch, not tested yet. Build guide, G-code Maker guide and logo are in [`toybox/tuka-apparatus/`](tuka-apparatus/). STLs follow once it works.
 
 ## Planning: De-Susi No. 2, Nena and Tonyo and the Dancing Bamboo
 

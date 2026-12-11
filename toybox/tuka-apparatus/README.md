@@ -8,7 +8,7 @@
 
 *Tuka* is Filipino for "peck", like a bird: it pecks one hole at a time. **E3** is the Ender 3.
 
-**Status:** Designed, parts printing, not tested on a real printer yet · **Started:** 2026-11-30 · **Designer:** Hoofie Puppet
+**Status:** Electronics modified and checked, punch head and stripper sized for the real punch, not tested on a real printer yet · **Started:** 2026-11-30 · **Designer:** Hoofie Puppet
 **License:** (c) 2026 Hoofie Puppet, CC BY-NC-SA 4.0 (see the repo's LICENSE.txt)
 **On the BBS:** [E3 Tuka Apparatus and the MIDI to G-code tool](https://hoofiepuppet.neocities.org/desusi-punch.html)
 
@@ -18,9 +18,10 @@ A music-box strip punch built from an original Creality Ender 3. The hotend come
 
 ## What's here
 
-- **ines-punch-machine-hookup-guide.pdf** is the hook-up guide: how to take the hotend off, what to do with the thermistor socket, and the print settings.
+- **ines-punch-machine-hookup-guide.pdf** is the 7-page visual build guide: parts and hardware list, taking the hotend off, fooling the thermistor input with a 100 kOhm resistor, bolting the head on, the spring stripper and punch, the bed saddle, the first test strip, and the print settings for every part.
+- **tuka-gcode-maker-visual-guide.pdf** is the 4-page visual guide to the MIDI to G-code tool on the BBS: where to measure X ref, Y ref and Z touch, the test strip and trims, Part 1 and Part 2, and what every box means.
 - **tuka-logo.png** is the official logo, on a transparent background. **tuka-logo-light.png** is the same logo with off-white lettering for dark backgrounds; GitHub shows it automatically in dark mode. Always use these files; don't redraw or restyle the logo.
 
-The STLs and the MIDI to G-code script will be posted here once the machine has been printed and tested. The punch head and stripper wait on the measured diameter of the punch.
+The STLs and the MIDI to G-code script will be posted here once the machine has been printed and tested. The punch head and stripper are now sized for the measured punch (4.0 mm shaft, 2.0 mm hole, about 100 mm long).
 
 > **Safety:** this modifies a 3D printer's electronics and moves a sharp punch. Never heat the board's hotend circuit once the hotend is removed, and keep fingers clear of the punch. Build and use at your own risk.

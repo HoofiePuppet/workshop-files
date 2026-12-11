@@ -46,7 +46,7 @@ The old-school evaporative cooler that hung in a car window, made printable for 
 | 18 | Dash switch pod | 1 | PETG |
 | 19 | Dash pod base | 1 | PETG |
 
-Print orientation, walls, infill and notes for **every** part are on pages 3–4 of the manual. Short version: PETG at 0.2 mm, 4 walls, 25% gyroid; the body gets 3 walls (2.4 mm wall), 4 top/bottom layers and 15% (about 1.1 kg, so use a 2 kg spool); anything with heat-set inserts gets 5 walls. Don't use PLA: it softens in a parked car.
+Print orientation, walls, infill and notes for **every** part are on pages 3–4 of the manual. Short version: PETG at 0.2 mm, 4 walls, 25% gyroid; the body gets 2 walls (2.4 mm wall), 4 top/bottom layers, 10% and no brim (878 g when sliced, so one 1 kg spool is enough; seal the inside with epoxy); anything with heat-set inserts gets 5 walls. Don't use PLA: it softens in a parked car.
 
 ## Bought parts (main ones)
 

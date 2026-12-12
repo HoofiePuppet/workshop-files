@@ -48,6 +48,11 @@ CLAMP_Y = 12.0                      # clamp zone depth (Y)
 BOLT_D, NUT_AF, NUT_H = 3.4, 6.2, 3.2
 SCREW_D, SCREW_HEAD = 4.2, 8.5
 MARK = "HP-SCORE-26"
+# spacer storage pockets (back left corner of the plateau, clear of the sheet zone and the ruler)
+SP_XC = (7.0, 17.5)                 # pocket centres in X
+SP_YC = 113.2                       # pocket centre in Y
+SP_W, SP_L, SP_DEPTH = 8.6, 10.4, 3.5   # pocket: 8.6 across (spacer 8), 10.4 long (spacer 10), spacer stands 1.5 proud
+SP_RIB, SP_RIB_L = 0.4, 4.0         # friction ribs on the long walls: raise to grip tighter, lower if too tight
 
 BOSS_TOP = T + PLAT + RULER_T       # clamp bar bottom plane
 
@@ -93,6 +98,21 @@ def base():
         cs = cq.Workplane("XY").add(cq.Solid.makeCone(SCREW_D / 2, SCREW_HEAD / 2 + 0.3, 2.5,
                                     pnt=cq.Vector(x, y, T - 2.5), dir=cq.Vector(0, 0, 1)))
         b = b.cut(h).cut(cs)
+    # setup labels engraved 0.8 mm on the right flange (X 106..122), reading along Y, clear of the bench holes
+    for (lines, yc) in ((("35 mm CUT", "NO SPACER"), 51.0), (("25 mm CUT", "SPACER IN"), -5.0)):
+        for ln, xc in zip(lines, (109.5, 117.0)):
+            t = (cq.Workplane("XY").workplane(offset=T).transformed(rotate=(0, 0, 90))
+                 .text(ln, 6, -0.8, kind="bold", halign="center", valign="center"))
+            b = b.cut(t.translate((xc, yc, 0)))
+    # spacer storage: friction-held pockets (two ribs squeeze the 8 mm width) + a finger notch at one end
+    top = T + PLAT
+    for xc in SP_XC:
+        pk = box(xc - SP_W / 2, xc + SP_W / 2, SP_YC - SP_L / 2, SP_YC + SP_L / 2, top - SP_DEPTH, top + 1)
+        for sx in (xc - SP_W / 2, xc + SP_W / 2 - SP_RIB):
+            pk = pk.cut(box(sx, sx + SP_RIB, SP_YC - SP_RIB_L / 2, SP_YC + SP_RIB_L / 2, top - SP_DEPTH - 1, top + 2))
+        notch = (cq.Workplane("XY").circle(3.0).extrude(SP_DEPTH + 1)
+                 .translate((xc, SP_YC + SP_L / 2, top - SP_DEPTH)))
+        b = b.cut(pk).cut(notch)
     # hidden mark on the underside (0.4 mm deboss, reads correctly from below)
     txt = (cq.Workplane("XY").workplane(offset=0).transformed(rotate=(180, 0, 0))
            .center(0, 0).text(MARK, 6, -0.4, kind="bold", halign="center", valign="center"))
@@ -102,9 +122,15 @@ def base():
 
 
 def clamp_bar():
-    L0, L1 = 32.0, 90.0          # X span (local; lies over ruler, bolt at BOLT_X)
-    bar = box(L0, L1, 0, CLAMP_Y, 0, 6.0).edges("|Z").fillet(2.0)
-    bar = bar.cut(cq.Workplane("XY").circle(BOLT_D / 2).extrude(8).translate((BOLT_X, CLAMP_Y / 2, -1)))
+    """Lever clamp: the bar pivots on a small foot at the far (boss) end; a 0.4 mm pad under the
+    ruler zone presses the ruler down when the bolt (between foot and pad) is tightened.
+    Local Z = 0 is the boss top plane (= nominal ruler top). Bar top stays at Z = 6."""
+    L0, L1 = 32.0, 90.0
+    body = box(L0, L1, 0, CLAMP_Y, 0.5, 6.0).edges("|Z").fillet(2.0)
+    pad = box(L0, 66.0, 1.0, CLAMP_Y - 1.0, -0.4, 0.5)      # presses the ruler
+    foot = box(85.0, L1, 1.0, CLAMP_Y - 1.0, 0.0, 0.5)      # rests on the boss (pivot)
+    bar = body.union(pad).union(foot)
+    bar = bar.cut(cq.Workplane("XY").circle(BOLT_D / 2).extrude(9).translate((BOLT_X, CLAMP_Y / 2, -1)))
     return bar
 
 

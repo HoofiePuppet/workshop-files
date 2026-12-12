@@ -1,10 +1,13 @@
 # Presko Pilipino '70 — Parts Repository
 
+<p align="center"><img src="presko-logo.png" alt="Presko Pilipino '70 logo: a navy oval with a chrome rim, a sun with rays behind Presko in white script, a red ribbon reading PILIPINO '70 and the words CAR WINDOW COOLER" width="480"></p>
+
 *A 3D-printed, 1970s-style car-window swamp cooler.*
 
 **Status:** CAD v0.13 designed · waiting for the fan, pump and flow indicator · **Designer:** Hoofie Puppet
 **License:** (c) 2026 Hoofie Puppet, CC BY-NC-SA 4.0 (see the repo's LICENSE)
 **Illustrated manual (how it works, print settings for every part, wiring, window frame):** [Presko-Pilipino-70-How-It-Works.pdf](Presko-Pilipino-70-How-It-Works.pdf)
+**Logo files:** [presko-logo.png](presko-logo.png) · [presko-logo.svg](presko-logo.svg) (text converted to outlines, so it looks the same on any computer)  
 **On the BBS:** [hoofiepuppet.neocities.org/presko.html](https://hoofiepuppet.neocities.org/presko.html)
 
 ![Presko Pilipino '70, outboard side: a long silver bullet-shaped cooler with a red fill cap on top and the navy and red Presko oval logo chip on the side](presko-outboard.jpg)

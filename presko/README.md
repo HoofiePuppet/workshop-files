@@ -2,7 +2,7 @@
 
 *A 3D-printed, 1970s-style car-window swamp cooler.*
 
-**Status:** CAD v0.9 designed · waiting for the fan, pump and flow indicator · **Designer:** Hoofie Puppet
+**Status:** CAD v0.13 designed · waiting for the fan, pump and flow indicator · **Designer:** Hoofie Puppet
 **License:** (c) 2026 Hoofie Puppet, CC BY-NC-SA 4.0 (see the repo's LICENSE)
 **Illustrated manual (how it works, print settings for every part, wiring, window frame):** [Presko-Pilipino-70-How-It-Works.pdf](Presko-Pilipino-70-How-It-Works.pdf)
 **On the BBS:** [hoofiepuppet.neocities.org/presko.html](https://hoofiepuppet.neocities.org/presko.html)
@@ -45,8 +45,9 @@ The old-school evaporative cooler that hung in a car window, made printable for 
 | 17 | Side mesh cutting template | 1 | any |
 | 18 | Dash switch pod | 1 | PETG |
 | 19 | Dash pod base | 1 | PETG |
+| 01a | Fan insert modifiers (slicer helper, not printed) | 1 | n/a |
 
-Print orientation, walls, infill and notes for **every** part are on pages 3–4 of the manual. Short version: PETG at 0.2 mm, 4 walls, 25% gyroid; the body gets 2 walls (2.4 mm wall), 4 top/bottom layers, 10% and no brim (878 g when sliced, so one 1 kg spool is enough; seal the inside with epoxy); anything with heat-set inserts gets 5 walls. Don't use PLA: it softens in a parked car.
+Print orientation, walls, infill and notes for **every** part are on pages 3–4 of the manual. Short version: PETG at 0.2 mm, 4 walls, 25% gyroid; the body gets 2 walls (2.4 mm wall), 4 top/bottom layers, 10% and no brim (878 g when sliced, so one 1 kg spool is enough; seal the inside with epoxy; optionally load `01a_fan_insert_modifiers_x4.stl` as a slicer modifier, 6 walls and 100% infill, for about 9 g extra around the fan inserts); anything with heat-set inserts gets 5 walls. Don't use PLA: it softens in a parked car.
 
 ## Bought parts (main ones)
 

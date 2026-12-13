@@ -18,6 +18,7 @@ Small finished designs from Hoofie Puppet's Workshop: handy tools, fixes around 
 | [Syringe Holder](syringe-holder) | Hangs two 5 ml and two 10 ml syringes over A/B drip cells, with snap bumps so they stay in (PETG) |
 | [Luer Spout](luer-spout) | 50 mm twist-on spout for Luer-lock syringes (5 ml and 10 ml) to draw resin out of small bottles, prints upright with no supports (PLA / PETG) |
 | [Spool Tub](spool-tub) | Round thin-walled tub for one 1 kg spool with a see-through window cut from a plastic jug, about 105 g of PLA for the whole container (clear-coat it), optional paper label sleeve |
+| [Vial Rack](vial-rack) | Wall rack that hangs empty 20-dram pill bottles by the cap for screws and small parts, with snap bumps; a 4-slot (no supports) and an integrated 2-tier version (PLA / PETG) |
 | [Weather Forecasting Stone](weather-stone) | The classic joke weather station |
 
 ## For the cats

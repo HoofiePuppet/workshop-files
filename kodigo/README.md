@@ -136,7 +136,7 @@ Kodigo gets its own companion app: a **web app**. Open it in the phone's browser
 
 | What | Status | Where |
 |------|--------|-------|
-| OLED test sketch (ESP32-C3 SuperMini + 0.96" SSD1306, mirrored for the splitter) | **Pre-release v0.1.0-untested: not tested on hardware yet** (first test planned 2026-12-21) | [`firmware/oled-test/`](firmware/oled-test/) |
+| OLED test sketch (ESP32-C3 SuperMini + 0.96" SSD1306, mirrored for the splitter) | **Pre-release v0.1.0-untested: not tested on hardware yet** (first test planned 2026-12-21) | [`sketches/kodigo_oled_test/`](../sketches/kodigo_oled_test/) |
 
 ## Open questions
 

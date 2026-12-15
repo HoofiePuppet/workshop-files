@@ -35,12 +35,13 @@ Sourcing: Shopee / Lazada PH. Search terms are what to type into Shopee or Lazad
 
 | # | Item | Qty | Search term | Notes | Status |
 |---|------|-----|-------------|-------|--------|
-| C1 | M2.5 screws, whole-mm lengths | 16 | `M2.5 screw assortment` | 12 × M2.5 × 8 (owl face 4 · camera retainer 2 · tray cap 2 · pod lid 2 · thumb knobs 2) + 4 × M2.5 × 5 (Pi Zero). | Check |
-| C1b | M2.5 nuts | 2 | (in the assortment) | Lens-plate thumbscrews. | Check |
+| C1 | M3 × 8 screws | 14 | `M3 screw assortment` | Owl face 4 · camera retainer 2 · tray cap 2 · bezel 2 · pod lid 2 · thumb knobs 2. Whole-mm lengths only. | To buy |
+| C1a | M2 × 5 screws | 4 | `M2 screw assortment` | Pi Zero standoffs (the Pi's holes are 2.75 mm, so M3 cannot fit). | To buy |
+| C1b | M3 nuts | 2 | (in the assortment) | Lens-plate thumbscrews. | To buy |
 | C2 | Elastic head strap, 25–40 mm | 1 | `elastic headband strap 38mm` | An old goggle or headlamp strap works. | To buy |
 | C3 | Foam for the face seal | 1 | `EVA foam sheet 3mm` or `VR face cushion` | Soft, dark, wipeable. | To buy |
-| C5 | Hot glue gun + stick, contact cement, Kapton tape, small M2.5 washers (2) | 1 | — | Ribbon dabs, foam ring, camera-retainer washers. | Check |
-| C4 | 550 paracord, ~55 cm | 1 | `550 paracord` | Gutted, as a solid flexible sleeve for the battery lead; its ends tuck into the 4.2 mm cable sockets. | Have |
+| C5 | Hot glue gun + stick, contact cement, Kapton tape, M3 washers (2) | 1 | — | Ribbon dabs, foam ring, camera-retainer washers. | Check |
+| C4 | TPU cable grommets (kw-19) | 2 | — | Black TPU push-fit grommets in the 6.0 mm cable seats, one in the pod and one in the shell, on the 450 mm battery lead. | Have |
 
 ## D. Printed parts (PETG; PLA and TPU also work) — STLs in [`stl/`](stl/), settings in the [build guide](Kuwago-Build-Guide.pdf)
 

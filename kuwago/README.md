@@ -70,24 +70,25 @@ Kuwago is a pair of digital night vision goggles built from a Raspberry Pi Zero,
 
 ## Printed parts — [`stl/`](stl/)
 
-All STLs are already oriented for printing. Full settings are in the [build guide](Kuwago-Build-Guide.pdf): PETG, 235–240 °C nozzle, 75–80 °C bed (PLA and TPU also work), 0.20 mm layers, **no supports**.
+All STLs are already oriented for printing. Full settings are in the [build guide](Kuwago-Build-Guide.pdf): PETG, 235–240 °C nozzle, 75–80 °C bed (PLA and TPU also work), 0.20 mm layers, no supports except small tree supports (build plate only, 30° threshold) under the tabs of the screen tray; a 5 mm outer-only brim on the shell, shroud, tray, bezel, retainer and knobs. All screws are whole sizes: 14 × M3 × 8 and 4 × M2 × 5 (Pi), plus 2 M3 nuts and 2 M3 washers.
 
 | File | Qty | Notes |
 |---|---|---|
-| kw-01-shell | 1 | Front wall down. Button boss, headband loops, grommet and strain relief built in. |
+| kw-01-shell | 1 | Front wall down. Button boss, headband loops, 6.0 mm grommet seat, strain relief and a floor pocket for the HDMI plug board built in. |
 | kw-02-owl-face | 1 | Back down (facets up). |
-| kw-03-lens-plate | 1 | Eye side down. Two M2.5 nuts drop into its side pockets. |
+| kw-03-lens-plate | 1 | Eye side down. Two M3 nuts drop into its side pockets. |
 | kw-04-lens-ring | 2 | Split spring ring, 0.12 mm layers. |
-| kw-05-screen-tray-mpi3508 | 1 | **Placeholder: wait for your screen.** Clones vary; measure yours and regenerate before printing. |
+| kw-05-screen-tray-mpi3508 | 1 | Sized for the MPI3508 as measured. Clones vary: measure yours (with the screen switched on) before printing. Needs small tree supports. |
+| kw-05b-screen-bezel | 1 | Window 73 × 48.5 mm, shifted 3 mm toward the audio-jack end. |
 | kw-06-face-shroud | 1 | Sleeve end down. The foam ring glues onto its lip. |
 | kw-07-camera-retainer | 1 | One piece, pads up. |
 | kw-08-battery-pod | 1 | Battery + TP4056 charger, strap slots, cable grommet. |
 | kw-09-battery-pod-lid | 1 | Prints inside-face down. |
-| kw-10-thumb-knob | 2 | Press an M2.5 screw head into each. |
+| kw-10-thumb-knob | 2 | Press an M3 × 8 screw head into each. |
 | kw-11-brow-accent | 1 | Optional, translucent amber, presses flush into the brow. |
 | kw-12-logo-chip | 1 | Black base, filament change to green at 1.2 mm. |
 | kw-13-pod-saddle-S / M / L / XL | 1 | Pick one size, a bit flatter than your head (L is the default). |
-| kw-14-pod-arrow | 1 | Small arrow for the pod lid. |
+| kw-14-pod-arrow | — | Retired: the pod lid no longer has an arrow indent. |
 | kw-15-button-plunger | 1 | Cap for the mode button. Top edge softly rounded (0.5 mm). |
 
 ## Carrying case (optional) — [`stl/`](stl/)

@@ -4,6 +4,9 @@
   <img alt="Kuwago" src="kuwago-logo-dark.png" width="240">
 </picture>
 
+> **V3.6 is superseded.** The current design is Kuwago V4 (Pi 3 B+): see [`v4/`](v4/) (draft, not printed yet).
+
+
 # Kuwago — Parts Repository
 
 *Homemade 3D-printed night vision goggles.*

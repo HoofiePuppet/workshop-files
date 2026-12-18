@@ -3,7 +3,7 @@
 > **PRE-RELEASE v0.1.0-untested: NOT yet tested on the Pi.**
 > Written 2026-12-19. The button, timer and logic were run against a simulated button and camera on a computer, but not on the real Pi, screen or camera. This is an early iteration and will be replaced. Expect to fix small things.
 
-This is Python, not an Arduino sketch. It lives in `sketches/` because this is where the workshop keeps its code.
+This is Python for a Raspberry Pi, not an Arduino sketch, so it lives in `pisketches/`.
 
 It is for **Kuwago V4**: Raspberry Pi 3 B+, MPI3508 3.5" screen on the GPIO pins, OV5647 IR camera. It shows the camera as a green night-vision picture, one copy per eye, with a small owl mark on the screen.
 

@@ -1,6 +1,6 @@
 # Raspberry Pi Sketches
 
-Code that runs on a Raspberry Pi (Python and install scripts) from Hoofie Puppet's Workshop lives here. These are not Arduino sketches: those are in [`sketches/`](../sketches/). Each one has its own folder, `pisketches/<name>/`, with a README: what it does, the Pi and parts it is for, how to install it and what its settings are.
+Code that runs on a Raspberry Pi (Python and install scripts) from Hoofie Puppet's Workshop lives here. These are not Arduino sketches: those are in [`arduino-sketches/`](../arduino-sketches/). Each one has its own folder, `pi-sketches/<name>/`, with a README: what it does, the Pi and parts it is for, how to install it and what its settings are.
 
 | Sketch | Board | What it does | Status |
 |--------|-------|--------------|--------|

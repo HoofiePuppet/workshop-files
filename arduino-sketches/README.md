@@ -1,6 +1,6 @@
 # Arduino Sketches
 
-Arduino sketches (`.ino` files) from Hoofie Puppet's Workshop live here. Each one has its own folder, `sketches/<name>/<name>.ino`, with a README: what it does, the board it is for, the parts and pins it expects, and any libraries to install.
+Arduino sketches (`.ino` files) from Hoofie Puppet's Workshop live here. Each one has its own folder, `arduino-sketches/<name>/<name>.ino`, with a README: what it does, the board it is for, the parts and pins it expects, and any libraries to install.
 
 | Sketch | Board | What it does | Status |
 |--------|-------|--------------|--------|

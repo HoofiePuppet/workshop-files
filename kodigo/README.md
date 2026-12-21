@@ -132,15 +132,15 @@ Kodigo gets its own companion app: a **web app**. Open it in the phone's browser
 | KD-07 | Carrying case | PETG / PLA + TPU insert | Designed v2 (`kd07.py`) | Hinged box (1.75 mm filament pin), rubber-band eyelet lugs, TPU foam-style insert with pockets for the folded glasses, bracelet, spare nose pieces, USB-C coil and a placeholder module pocket. 80 x 40 mm resin-filled logo chip on the lid. |
 | JIG | Acrylic scoring jig (shop tool) | PETG / PLA | Designed v1 (`cad/scorejig/score_jig.py`, STLs in `stl/scorejig/`) | Holds a 32 x 1 mm steel ruler at 25 or 35 mm from the sheet edge to score and snap 1.5 mm acrylic into 25 x 35 mm splitter pieces (8 per 4" sheet). Base x1, clamp bar x2, spacer x2. Hardware: 2 x M3 x 16 bolts + 2 x M3 nuts, optional 2 x M3 washers, optional 4 x 4 x 20 mm countersunk wood screws. Guide: `Kodigo-Acrylic-Scoring-Jig-Guide.pdf`. |
 
-## Firmware (pre-release)
+## Firmware
 
 | What | Status | Where |
 |------|--------|-------|
-| OLED test sketch (ESP32-C3 SuperMini + 0.96" SSD1306, mirrored for the splitter) | **Pre-release v0.1.0-untested: not tested on hardware yet** (first test planned 2026-12-21) | [`arduino-sketches/kodigo_oled_test/`](../arduino-sketches/kodigo_oled_test/) |
+| OLED test sketch (ESP32-C3 SuperMini + 0.96" SSD1306, mirrored for the splitter) | **v0.2.0: tested on hardware 2026-12-22** | [`arduino-sketches/kodigo_oled_test/`](../arduino-sketches/kodigo_oled_test/) |
 
 ## Open questions
 
-- 1.3" OLED is the main screen (more caption lines); compare with the 0.96" through the optics.
+- Version 1 screen: the 0.96" OLED, chosen after the optics test on 2026-12-22 (the 1.3" test was dropped).
 - Mono vs full-colour OLED.
 - iPhone: test beacio (and Bluefy as backup) with captions on a real iPhone, including from the home-screen icon.
 - Later: a small microphone on the glasses (picks up the person in front of you better than a phone in a pocket).

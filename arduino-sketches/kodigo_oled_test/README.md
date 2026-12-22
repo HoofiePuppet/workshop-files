@@ -1,6 +1,6 @@
 # Kodigo OLED test sketch
 
-> **v0.2.0: tested on hardware 2026-12-22** (ESP32-C3 SuperMini + 0.96" SSD1306). With the OLED header pins at the top in the KD-01 rig, the sketch uses `U8G2_MIRROR_VERTICAL`.
+> **v0.2.0: tested on hardware 2026-12-22** (ESP32-C3 SuperMini + 0.96" SSD1306). With the OLED header pins at the top in the KD-01 rig, the sketch uses `U8G2_MIRROR`.
 
 A first test for the display: an ESP32-C3 SuperMini and a 0.96" SSD1306 I2C OLED (128 x 64). It scans the I2C bus, then flips every 3 seconds between a text screen and an edges screen. The picture is **mirrored** by default because the OLED is seen through the beam splitter (set `MIRROR = false` to look at the screen directly).
 
@@ -33,7 +33,7 @@ A first test for the display: an ESP32-C3 SuperMini and a 0.96" SSD1306 I2C OLED
 
 | Date | Board | OLED | U8g2 | Result |
 |------|-------|------|------|--------|
-| 2026-12-22 | ESP32-C3 SuperMini | 0.96" SSD1306 I2C | | Works. Needed `U8G2_MIRROR_VERTICAL` with the header pins at the top |
+| 2026-12-22 | ESP32-C3 SuperMini | 0.96" SSD1306 I2C | | Works. Needed `U8G2_MIRROR` with the header pins at the top |
 
 ## Bench test results (KD-01 optics rig, 2026-12-22)
 

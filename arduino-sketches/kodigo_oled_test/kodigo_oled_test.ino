@@ -3,7 +3,7 @@
   Designer: Hoofie Puppet   License: CC BY-NC-SA 4.0
   STATUS: TESTED ON HARDWARE 12/22/26 (compiled and ran on an ESP32-C3 SuperMini + 0.96" SSD1306).
   In the KD-01 rig the OLED sits with its header pins at the TOP; that mounting needs
-  U8G2_MIRROR_VERTICAL (not U8G2_MIRROR) so the picture reads right in the splitter.
+  U8G2_MIRROR so the picture reads right in the splitter.
 
   WIRING (wire by the labels printed on the OLED board: GND VCC SCL SDA)
     OLED GND -> C3 GND
@@ -90,7 +90,7 @@ void setup() {
   scanI2C();
 
   u8g2.begin();                           // library default address 0x3C
-  u8g2.setDisplayRotation(MIRROR ? U8G2_MIRROR_VERTICAL : U8G2_R0);
+  u8g2.setDisplayRotation(MIRROR ? U8G2_MIRROR : U8G2_R0);
   u8g2.setContrast(255);                  // full brightness for the splitter
 }
 

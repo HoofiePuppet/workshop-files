@@ -1,6 +1,7 @@
 """
 Kodigo KD-05 companion glasses frame - parametric CadQuery model.
 Designer: Hoofie Puppet. License CC BY-NC-SA 4.0.
+Needs: pip install cadquery shapely trimesh manifold3d
 
 Wear coordinates (mm): X = across (+X = wearer's RIGHT), Y = up, Z = toward the ears.
 Front face of the frame at Z = 0.
@@ -36,7 +37,7 @@ RAIL_Z0, RAIL_Z1 = 16.0, 56.0
 RAIL_BASE_W, RAIL_TOP_W, RAIL_H = 5.0, 7.0, 2.0
 RAIL_ZONE_H = 10.0       # right arm is taller where the rail is
 
-SIG = "HP-KD05"
+SIG = "HP-KD05-26"
 SIG_DEPTH = 0.4
 
 # derived
@@ -64,31 +65,89 @@ def engrave(origin, xdir, normal, txt, size):
     return cq.Workplane(pl).text(txt, size, SIG_DEPTH + 0.01, kind="bold", halign="center", valign="center")
 
 
+def _opening_poly(side):
+    from shapely.geometry import Polygon
+    return Polygon(opening_pts(side * OPEN_CX, 0.0, n=360))
+
+
+def endpiece_poly(side):
+    """2D outline of the tab joining the hinge lug to the rim (rounded corners)."""
+    from shapely.geometry import box as sbox
+    y0 = HY0 - (2.0 if side > 0 else 0.0)
+    x0, x1 = OPEN_CX + OUT_W / 2 - 9, HINGE_X + 3.3     # just inside the lug, so no faces coincide
+    if side < 0:
+        x0, x1 = -x1, -x0
+    return sbox(x0, y0, x1, HY1).buffer(-2.0).buffer(2.0, resolution=16)
+
+
 def lug(side):
     """Hinge lug on the front; side=+1 right, -1 left. Built for right then mirrored."""
     hx = HINGE_X
-    L = box(hx - 3.5, hx + 3.5, HY0, HY1, 0, AXIS_Z + 3.5)
+    L = box(hx - 3.5, hx + 3.5, HY0, HY1, 0, AXIS_Z + 3.5).edges("|Z").fillet(1.5)    # final: soft corners
+    L = L.faces("<Z or >Z").edges().fillet(0.7)
     L = L.cut(box(hx - 5, hx + 5, BAND[0], BAND[1], LUG_Z0, 30))                 # slot for arm knuckle
     # round the inner-back corner so the arm can fold inward
     corner = box(hx - 6, hx, HY0 - 1, HY1 + 1, AXIS_Z, AXIS_Z + 6).cut(cyl_y(hx, AXIS_Z, HY0 - 2, HY1 + 2, 7.0))
     L = L.cut(corner)
     L = L.cut(cyl_y(hx, AXIS_Z, HY0 - 1, HY1 + 1, PIN_D_FRONT))
-    # endpiece joining lug to the rim
-    # endpiece joining lug to the rim (right side, where the HUD hangs, is beefier)
-    ep_y0 = HY0 - (2.0 if side > 0 else 0.0)
-    ep = box(OPEN_CX + OUT_W / 2 - 9, hx + 3.5, ep_y0, HY1, 0, FRONT_T + (1.0 if side > 0 else 0.0))
-    try:
-        ep = ep.edges("|Z").fillet(1.5)
-    except Exception:
-        pass
-    L = L.union(ep.cut(outline_solid(opening_pts(OPEN_CX, 0.0), -1, FRONT_T + 3)))
+    if side > 0:    # right side, where the HUD hangs, gets a 1 mm thicker rounded pad on the endpiece
+        shape = endpiece_poly(1).buffer(-0.9).difference(_opening_poly(1).buffer(1.15, resolution=16))   # on the flat of the rim
+        for simp, r in ((0.08, 0.8), (0.15, 0.8), (0.08, 0.6), (0.2, 0.6), (0.3, 0.5), (0.4, 0.4)):
+            pts = list(shape.simplify(simp).exterior.coords)[:-1]
+            pad = cq.Workplane("XY", origin=(0, 0, FRONT_T - 1.5)).polyline(pts).close().extrude(2.5)
+            try:
+                g = pad.faces(">Z").edges().fillet(r)
+                if g.val().isValid():
+                    pad = g
+                    break
+            except Exception:
+                pass
+        else:
+            print("pad fillet skipped", STYLE)
+        L = L.union(pad)
     if side < 0:
         L = L.mirror("YZ")
     return L
 
 
+# ---- front styles: only the lens OPENING shape changes; hinge lugs, hinge spacing, bridge arch, nose pegs,
+# arms, ear sleeves and the nose pieces are identical, so every style takes the same arms/nose pieces/module.
+STYLES = ("round", "square", "aviator", "oval")
+STYLE = "round"
+SIG_FRONT = "HP-KD05-26"          # hidden mark on the new styles
+
+
+def _style_poly(style):
+    """Lens opening of one eye, local coordinates (nose side = -X), width 50 for every style."""
+    from shapely.geometry import Polygon, box as sbox
+    a = LENS_W / 2
+    if style == "square":            # rounded rectangle 50 x 40
+        return sbox(-a, -19.0, a, 21.0).buffer(-9.0, join_style=1).buffer(9.0, join_style=1)
+    if style == "oval":              # plain ellipse 50 x 36
+        b = 18.0
+        return Polygon([(a * math.cos(2 * math.pi * i / 160), b * math.sin(2 * math.pi * i / 160)) for i in range(160)])
+    if style == "aviator":           # tall teardrop 50 x 46, narrower toward the bottom
+        b, yc, e = 23.0, -2.0, 2.3
+        pts = []
+        for i in range(160):
+            t = 2 * math.pi * i / 160
+            c, s_ = math.cos(t), math.sin(t)
+            x = a * math.copysign(abs(c) ** (2 / e), c)
+            y = b * math.copysign(abs(s_) ** (2 / e), s_)
+            if y < 0:
+                x *= 1 - 0.24 * (-y / b) ** 1.3
+            pts.append((x, y + yc))
+        return Polygon(pts)
+    raise ValueError(style)
+
+
 def opening_pts(cx, grow=0.0, n=160):
-    """Panto/round lens outline (superellipse), optionally grown outward by `grow`."""
+    """Lens outline, optionally grown outward by `grow`. Round = superellipse (as printed); other styles = offset curve."""
+    if STYLE != "round":
+        poly = _style_poly(STYLE)
+        if grow:
+            poly = poly.buffer(grow, join_style=1, resolution=16)
+        return [(cx + x, y) for x, y in list(poly.exterior.coords)[:-1]]
     a, bb = LENS_W / 2 + grow, LENS_H / 2 + grow
     pts = []
     for i in range(n):
@@ -136,6 +195,7 @@ NOSE_FRONTAL = 22.0       # nose side angle from vertical, front view (deg)
 NOSE_SPLAY = 35.0         # nose side angle from straight-back, top view (deg)
 NOSE_SIZES = {            # nose width 10 mm below the ridge (full width)
     "narrow": 15.0, "medium": 17.0, "wide": 19.0}
+COMFORT_W, COMFORT_WALL, COMFORT_EXTRA_DEPTH = 18.5, 4.0, 2.5
 NOSE_HEIGHTS = {          # (tunnel top y at the frame, saddle depth) ; lower top = frame rides higher
     "standard": (5.0, 8.0), "lowbridge": (1.5, 11.0)}
 
@@ -151,28 +211,81 @@ def keyhole_bridge():
     return cq.Workplane("XY").polyline(pts_top + pts_bot[::-1]).close().extrude(FRONT_T)
 
 
-def front():
-    f = None
+BACK_R, FACE_R = 1.2, 0.8   # true fillets: face side (top on the bed) and outer front (on the bed)
+
+
+def frame_body():
+    """Rims + bridge as smooth spline outlines, extruded and filleted (no stepped layers)."""
+    from shapely.geometry import Polygon
+    from shapely.ops import unary_union
+    x_in = arch_xin()
+    xs = [(-1 + 2 * i / 60) * x_in for i in range(61)]
+    bridge = Polygon([(x, arch_yc(x) + ARCH_HALF) for x in xs] + [(x, arch_yc(x) - ARCH_HALF) for x in xs[::-1]])
+    shape = unary_union([Polygon(opening_pts(sx * OPEN_CX, RIM, n=360)) for sx in (-1, 1)] + [bridge]
+                        + [endpiece_poly(sx) for sx in (-1, 1)])
     for sx in (-1, 1):
-        o = outline_solid(opening_pts(sx * OPEN_CX, RIM), 0, FRONT_T)
-        f = o if f is None else f.union(o)
-    f = f.union(keyhole_bridge())
-    for sx in (-1, 1):
-        f = f.cut(outline_solid(opening_pts(sx * OPEN_CX, 0.0), -1, FRONT_T + 1))
-    # pegs on the bridge back for the snap-in nose piece
-    for sx in (-1, 1):
-        px = sx * PEG_X
-        f = f.union(cq.Workplane("XY", origin=(0, 0, FRONT_T - 0.01)).center(px, arch_yc(abs(px))).circle(PEG_D / 2).extrude(PEG_H)
-                    .faces(">Z").edges().chamfer(0.3))
-    for sx in (-1, 1):
-        f = f.union(lug(sx))
+        shape = shape.difference(Polygon(opening_pts(sx * OPEN_CX, 0.0, n=360)))
+    shape = shape.buffer(1.2, resolution=24).buffer(-1.2, resolution=24)   # soften the bridge-to-rim corners
+
+    for n_pts in (240, 200, 280, 320, 160):
+        def wire(ring):
+            pts = []
+            for i in range(n_pts):
+                p = ring.interpolate(i / n_pts, normalized=True)
+                pts.append(cq.Vector(p.x, p.y, 0))
+            return cq.Wire.assembleEdges([cq.Edge.makeSpline(pts, periodic=True)])
+        face = cq.Face.makeFromWires(wire(shape.exterior), [wire(i) for i in shape.interiors])
+        f = cq.Workplane().add(cq.Solid.extrudeLinear(face, cq.Vector(0, 0, FRONT_T)))
+        try:
+            for sel, r in ((">Z", BACK_R), ("<Z", FACE_R)):
+                f = f.faces(sel).edges().fillet(r)
+            if f.val().isValid():
+                return f
+        except Exception:
+            pass
+    raise RuntimeError("frame fillet failed: " + STYLE)
+
+
+def to_manifold(wp):
+    """Tessellate a CadQuery solid into a watertight Manifold for robust mesh booleans."""
+    import manifold3d as m3, numpy as np, trimesh, tempfile
+    with tempfile.TemporaryDirectory() as d:
+        fn = os.path.join(d, "p.stl")
+        cq.exporters.export(wp, fn, tolerance=0.015, angularTolerance=0.12)
+        t = trimesh.load(fn)
+    out = m3.Manifold(m3.Mesh(np.array(t.vertices, np.float32), np.array(t.faces, np.uint32)))
+    if out.status() != m3.Error.NoError or out.is_empty():
+        raise RuntimeError("bad part mesh: %s %s" % (STYLE, out.status()))
+    return out
+
+
+def front(style="round"):
+    """One spectacle front as a watertight trimesh (front face at Z = 0)."""
+    import trimesh
+    global STYLE
+    STYLE = style
     try:
-        f = f.faces("<Z").edges().fillet(0.8)
-    except Exception:
-        pass
-    # hidden mark: back face, lower LEFT rim
-    f = f.cut(engrave((-OPEN_CX, -LENS_H / 2 - RIM / 2, FRONT_T), (-1, 0, 0), (0, 0, 1), SIG, 2.2))
-    return f
+        f = to_manifold(frame_body())
+        # pegs on the bridge back for the snap-in nose piece
+        for sx in (-1, 1):
+            px = sx * PEG_X
+            f += to_manifold(cq.Workplane("XY", origin=(0, 0, FRONT_T - 0.6)).center(px, arch_yc(abs(px)))
+                             .circle(PEG_D / 2).extrude(PEG_H + 0.6).faces(">Z").edges().chamfer(0.3))
+        for sx in (-1, 1):
+            f += to_manifold(lug(sx))
+        # hidden mark: back face, lower LEFT rim
+        if STYLE == "round":
+            y, txt = -LENS_H / 2 - RIM / 2, SIG
+        else:
+            y, txt = _style_poly(STYLE).bounds[1] - RIM / 2, SIG_FRONT
+        f -= to_manifold(engrave((-OPEN_CX, y, FRONT_T), (-1, 0, 0), (0, 0, 1), txt, 2.2))
+        parts = [p for p in f.decompose() if p.volume() > 1.0]
+        if len(parts) != 1:
+            raise RuntimeError("front %s is in %d pieces" % (STYLE, len(parts)))
+        g = parts[0].to_mesh()
+        return trimesh.Trimesh(g.vert_properties[:, :3], g.tri_verts, process=False)
+    finally:
+        STYLE = "round"
 
 
 def nose_outline(hw0, top, bottom, n_top=14):
@@ -195,18 +308,21 @@ def loft_outline(p_front, p_back, z0, z1):
     return cq.Workplane("XY").add(cq.Solid.makeLoft([w0, w1], True))
 
 
-def nose_piece(width, height):
+def nose_piece(width, height, comfort=False):
     """Snap-in saddle; front face sits on the bridge back (z = FRONT_T)."""
     w10 = NOSE_SIZES[width]
     y_top, depth = NOSE_HEIGHTS[height]
+    wall = NOSE_WALL
+    if comfort:                        # less pinch: wider, thicker, longer contact, rounder edges
+        w10, depth, wall = COMFORT_W, depth + COMFORT_EXTRA_DEPTH, COMFORT_WALL
     t = math.tan(math.radians(NOSE_FRONTAL))
     hw0 = w10 / 2 - 10 * t
     dx = depth * math.tan(math.radians(NOSE_SPLAY))   # widening toward the face
     rise = depth * 0.45                                # nasal bridge rises toward the forehead
     z0, z1 = FRONT_T, FRONT_T + depth
     y_bot = y_top - 14.0
-    outer = loft_outline(nose_outline(hw0 + NOSE_WALL, y_top + NOSE_WALL, y_bot),
-                         nose_outline(hw0 + NOSE_WALL + dx, y_top + NOSE_WALL + rise, y_bot), z0, z1)
+    outer = loft_outline(nose_outline(hw0 + wall, y_top + wall, y_bot),
+                         nose_outline(hw0 + wall + dx, y_top + wall + rise, y_bot), z0, z1)
     # tab behind the bridge carrying the peg holes (hidden behind the arch from the front)
     xt = PEG_X + 3.0
     pts = [(-xt, y_top)]
@@ -223,11 +339,11 @@ def nose_piece(width, height):
         px = sx * PEG_X
         p = p.cut(cq.Workplane("XY", origin=(0, 0, z0 - 0.1)).center(px, arch_yc(PEG_X)).circle(PEG_HOLE_D / 2).extrude(PEG_HOLE_DEPTH + 0.1))
     try:
-        p = p.faces(">Z").edges().fillet(0.8)
+        p = p.faces(">Z").edges().fillet(1.7 if comfort else 0.8)
     except Exception as e:
         print("nose fillet skipped", e)
     # size code + hidden mark on the front face (against the frame, unseen), both inside the solid tab
-    code = width[0].upper() + ("-LB" if height == "lowbridge" else "")
+    code = "C-26" if comfort else width[0].upper() + ("-LB" if height == "lowbridge" else "")
     y_a = arch_yc(0) + ARCH_HALF - 0.4          # top edge of the tab
     y_b = y_top + 0.3                            # top of the tunnel
     hp_y = y_b + (y_a - y_b) * 0.66
@@ -301,23 +417,92 @@ def arm(rail):
     return a
 
 
+# ---- slip-on ear-tip sleeve (removable cord loop for a retainer band) ----
+CAP_NECK_H = ARM_H_BACK + 0.2        # neck 5.2: snug on the 5.0 ear tip; the 5.6 end bulb must squeeze through (the catch)
+CAP_CAV_H = 5.8                      # bulb pocket at the closed end: 5.6 bulb + 0.2
+CAP_POCKET_LEN = 5.0                 # pocket length
+CAP_CAV_W = ARM_T + 0.3              # cavity width 4.3: arm thickness + 0.3 clearance
+CAP_WALL = 2.0
+CAP_DEPTH = 20.3                     # cavity depth measured from the mouth
+CAP_END = 2.4                        # closed end wall
+CAP_SNAP = 0.0                       # optional inward snap ridge per side (0 = off; the tight cavity does the gripping)
+CAP_LOOP_SLOT = (3.4, 6.2)           # cord slot: along arm, across (fits 3 mm cord or 5 mm flat elastic)
+CAP_SIG = "HP-KD05E-26"
+
+
+def ear_sleeve():
+    """Local frame: x along the ear tip (0 = open mouth), y = across tip height, z = arm thickness, centred."""
+    H, W = CAP_CAV_H, CAP_CAV_W
+    oh, ow = H + 2 * CAP_WALL, W + 2 * CAP_WALL
+    body_len = CAP_DEPTH + CAP_END
+    s = box(0, body_len, -oh / 2, oh / 2, -ow / 2, ow / 2)
+    try:
+        s = s.edges("|X").fillet(1.8)
+        s = s.faces(">X").edges().fillet(1.0)
+    except Exception as e:
+        print("sleeve fillet skipped:", e)
+    # cord loop plate beyond the closed end
+    sx, sy = CAP_LOOP_SLOT
+    lug_len = 2.4 + sx + 2.4
+    lug = box(body_len - 1.0, body_len + lug_len, -oh / 2, oh / 2, -2.0, 2.0)
+    try:
+        lug = lug.edges("|Z").fillet(2.0)
+    except Exception as e:
+        print("lug fillet skipped:", e)
+    s = s.union(lug)
+    s = s.cut(box(body_len + 2.4, body_len + 2.4 + sx, -sy / 2, sy / 2, -3, 3).edges("|Z").fillet(min(sx, sy) / 2 - 0.05))
+    # cavity
+    xk = CAP_DEPTH - CAP_POCKET_LEN
+    def _cav(x0, x1, h):
+        b = box(x0, x1, -h / 2, h / 2, -W / 2, W / 2)
+        try:
+            b = b.edges("|X").chamfer(0.8)   # 45 deg roof corners: shorter bridge, no supports
+        except Exception as e:
+            print("cavity chamfer skipped:", e)
+        return b
+    cav = _cav(-1, xk + 0.05, CAP_NECK_H).union(_cav(xk, CAP_DEPTH, H))
+    s = s.cut(cav)
+    # snap ridges just behind the ear-tip bulb (triangular, one per side)
+    rx = CAP_DEPTH - 4.6
+    for sgn in ((1, -1) if CAP_SNAP > 0 else ()):
+        r = (cq.Workplane("XY", origin=(0, 0, -W / 2))
+             .polyline([(rx - 1.1, sgn * H / 2), (rx + 0.4, sgn * H / 2),
+                        (rx + 0.4, sgn * (H / 2 - CAP_SNAP)), (rx - 0.2, sgn * (H / 2 - CAP_SNAP))]).close().extrude(W))
+        s = s.union(r)
+    # hidden mark on the cavity floor (face on the bed when printed)
+    s = s.cut(engrave((9.0, 0, -W / 2), (1, 0, 0), (0, 0, 1), CAP_SIG, 2.0))
+    return s
+
+
 def build():
     parts = {
         "KD05-A_front": front(),
         "KD05-B_arm_right_rail": arm(True),
         "KD05-C_arm_left": arm(False).mirror("YZ"),
+        "KD05-E_ear_sleeve": ear_sleeve(),
     }
+    for st in STYLES[1:]:
+        parts["KD05-A_front_" + st] = front(st)
     for w in NOSE_SIZES:
         for h in NOSE_HEIGHTS:
             parts["KD05-D_nose_%s_%s" % (w, h)] = nose_piece(w, h)
+    parts["KD05-D_nose_comfort_standard"] = nose_piece("medium", "standard", comfort=True)
     return parts
 
 
 def print_pose(name, p):
-    if name == "KD05-A_front":
-        s = p                                   # front face down (Z=0 on bed)
+    if name.startswith("KD05-A"):
+        m = p.copy()                            # front face down (Z=0 on bed)
+        lo, hi = m.bounds
+        m.apply_translation((-(lo[0] + hi[0]) / 2, -(lo[1] + hi[1]) / 2, -lo[2]))
+        return m
     elif name == "KD05-B_arm_right_rail":
         s = p.rotate((0, 0, 0), (0, 1, 0), -90)  # inner face down, rail up
+    elif name.startswith("KD05-E"):
+        # stand on the long edge (y -> up): the loop tab is flush with the bed side, nothing overhangs
+        s = p.rotate((0, 0, 0), (1, 0, 0), 90)
+        bb = s.val().BoundingBox()
+        s = s.translate((-bb.center.x, -bb.center.y, -bb.zmin))
     elif name.startswith("KD05-D"):
         s = p                                   # front face (against bridge) down
     else:
@@ -341,6 +526,10 @@ if __name__ == "__main__":
     os.makedirs(out, exist_ok=True)
     parts = build()
     for n, p in parts.items():
+        if n.startswith("KD05-A"):              # fronts are meshes
+            print_pose(n, p).export(os.path.join(out, n + ".stl"))
+            p.export(os.path.join(out, "_asm_" + n + ".stl"))
+            continue
         cq.exporters.export(print_pose(n, p), os.path.join(out, n + ".stl"), tolerance=0.02, angularTolerance=0.15)
         cq.exporters.export(p, os.path.join(out, "_asm_" + n + ".stl"), tolerance=0.05, angularTolerance=0.3)
     print("ok")

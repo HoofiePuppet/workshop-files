@@ -8,7 +8,7 @@
 
 *Caption and translation glasses for the hard of hearing.*
 
-**Status:** Planning · **Started:** 2026-11-13 · **Designer:** Hoofie Puppet
+**Status:** First wearable build working (USB power); battery next · **Started:** 2026-11-13 · **Designer:** Hoofie Puppet
 **License:** (c) 2026 Hoofie Puppet, CC BY-NC-SA 4.0 (see the repo's LICENSE)
 **Shopping list:** [bill-of-materials.md](bill-of-materials.md)
 
@@ -16,9 +16,16 @@
 
 *AI-generated concept image, not an actual build.*
 
+## Build it (Part 1)
+
+- **[Build video](https://youtu.be/GRgBixULa-w)**
+- **[Simple picture guide (PDF)](Kodigo-Build-Guide-Part1.pdf)** · [text version](Kodigo-Build-Guide-Part1.md)
+- STLs: [`stl/kd02/`](stl/kd02/) (module), [`stl/kd05/`](stl/kd05/) (glasses) · Sketch: [`arduino-sketches/kodigo_ble/`](../arduino-sketches/kodigo_ble/)
+- Matte filament only. Glasses fronts in PETG only.
+
 ## What it is
 
-Kodigo is a cheap, 3D-printed, Google Glass–style heads-up display made specifically to help people who are **hard of hearing (HoH)**. A tiny screen beside your eye shows **live captions** of what people are saying, floating in front of you, so you can look at the person talking and read their words at the same time. It **translates** too: someone speaking Tagalog can show up as English captions, or the other way round.
+Kodigo is an inexpensive, 3D-printed, Google Glass–style heads-up display made specifically to help people who are **hard of hearing (HoH)**. A tiny screen beside your eye shows **live captions** of what people are saying, floating in front of you, so you can look at the person talking and read their words at the same time. It **translates** too: someone speaking Tagalog can show up as English captions, or the other way round.
 
 The same screen also shows build instructions one step at a time, phone notifications and texts, the time and the battery level.
 
@@ -124,10 +131,10 @@ Kodigo gets its own companion app: a **web app**. Open it in the phone's browser
 | ID | Part | Material | Status | Notes |
 |----|------|----------|--------|-------|
 | KD-01 | Optics test rig | PETG | Designed v1 (`kd01.py`) | 160 mm rail with mm scale (distance from lens); sliding feet with groove-on-key + one M3 each. Lens holder + C-ring, turntable splitter mount (5° marks around 45°), frames for acrylic or film-only, OLED carriage with provisional 1.3"/0.96" adapters. No supports. |
-| KD-02 | Display module housing | PETG | Not designed | Holds the OLED, lens, beam splitter, ESP32-C3 and buttons. Slides onto the mounting rail. |
+| KD-02 | Display module | PETG / PLA, matte | Built and working (`kd02.py`) | OLED, lens, splitter (optics box) and ESP32-C3 (pod); slides onto the rail. Latest fixes (fifth box screw, ears, lid posts, 26 mm lens rings, pod screw depth) are checked in CAD, **not yet test-printed**. `_2screw` pod lid fits the older 2-screw pod. C2 / C3 plates move the screen to 34 / 36 mm. |
 | KD-03 | Battery pod | PETG | Not designed | Behind the ear, balances the weight of the module. Holds the LiPo, charger board and power switch. |
 | KD-04 | Clip-on adapter | PETG / TPU | Not designed | Puts Kodigo rail v1 onto the arm of ordinary glasses. |
-| KD-05 | Companion glasses frame | PETG | Designed v3 (`kd05.py`) | 50-20-140 round panto, open frame, keyhole bridge, top-corner 1.75 mm filament-pin hinges, Kodigo rail on the right arm. Snap-in nose saddle on 2 pegs: narrow/medium/wide × standard/low-bridge. |
+| KD-05 | Companion glasses frame | PETG | Rounded version, printed and built (`kd05.py`) | 50-20-140 round panto, open frame, keyhole bridge, top-corner 1.75 mm filament-pin hinges, Kodigo rail on the right arm. Snap-in nose saddle on 2 pegs: narrow/medium/wide × standard/low-bridge. |
 | KD-06 | Bracelet remote | PETG | Designed v1 (`kd06.py`) | Watch-style case on a standard 20 mm strap: 3 buttons, USB-C, slide switch, LiPo 502030 + TP4056 + ESP32-C3. Lid has a flush recess for a glued, resin-filled two-colour logo chip. |
 | KD-07 | Carrying case | PETG / PLA + TPU insert | Designed v2 (`kd07.py`) | Hinged box (1.75 mm filament pin), rubber-band eyelet lugs, TPU foam-style insert with pockets for the folded glasses, bracelet, spare nose pieces, USB-C coil and a placeholder module pocket. 80 x 40 mm resin-filled logo chip on the lid. |
 | JIG | Acrylic scoring jig (shop tool) | PETG / PLA | Designed v1 (`cad/scorejig/score_jig.py`, STLs in `stl/scorejig/`) | Holds a 32 x 1 mm steel ruler at 25 or 35 mm from the sheet edge to score and snap 1.5 mm acrylic into 25 x 35 mm splitter pieces (8 per 4" sheet). Base x1, clamp bar x2, spacer x2. Hardware: 2 x M3 x 16 bolts + 2 x M3 nuts, optional 2 x M3 washers, optional 4 x 4 x 20 mm countersunk wood screws. Guide: `Kodigo-Acrylic-Scoring-Jig-Guide.pdf`. |
@@ -136,6 +143,7 @@ Kodigo gets its own companion app: a **web app**. Open it in the phone's browser
 
 | What | Status | Where |
 |------|--------|-------|
+| Glasses sketch (captions over Bluetooth) | **v0.1: tested on hardware** | [`arduino-sketches/kodigo_ble/`](../arduino-sketches/kodigo_ble/) |
 | OLED test sketch (ESP32-C3 SuperMini + 0.96" SSD1306, mirrored for the splitter) | **v0.2.0: tested on hardware 2026-12-22** | [`arduino-sketches/kodigo_oled_test/`](../arduino-sketches/kodigo_oled_test/) |
 
 ## Open questions

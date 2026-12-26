@@ -10,6 +10,20 @@ Arduino sketches (`.ino` files) from Hoofie Puppet's Workshop live here. Each on
 | [`kodigo_ble_sleep`](kodigo_ble_sleep/) | ESP32-C3 SuperMini + 0.96" SSD1306 I2C OLED | Logo firmware plus auto-sleep after 10 minutes with no captions | **v0.4: not yet tested** |
 | [`kodigo_oled_test`](kodigo_oled_test/) | ESP32-C3 SuperMini + 0.96" SSD1306 I2C OLED | Scans the I2C bus and shows a mirrored test screen for the Kodigo beam splitter | **v0.2.0: tested on hardware 2026-12-22** |
 
+## What each Kodigo sketch has
+
+Each version includes everything in the one before it.
+
+| Feature | `kodigo_ble` (v0.1) | `kodigo_ble_small_text` (v0.2) | `kodigo_ble_logo` (v0.3) | `kodigo_ble_sleep` (v0.4) |
+|---|---|---|---|---|
+| Captions from the Kodigo app over Bluetooth | Yes | Yes | Yes | Yes |
+| Text size (characters per line) | Larger (about 15) | Smaller (about 18) | Smaller (about 18) | Smaller (about 18) |
+| Kodigo logo screen | - | - | Yes | Yes |
+| Captions clear after 10 seconds | - | - | Yes | Yes |
+| Sleeps after 10 minutes with no captions | - | - | - | Yes |
+
+`kodigo_oled_test` is only for checking the screen wiring and mirroring. It has no Bluetooth or captions.
+
 Part of the workshop BBS: https://hoofiepuppet.neocities.org
 
 License: CC BY-NC-SA 4.0 (same as the other public designs).

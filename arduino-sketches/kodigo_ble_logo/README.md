@@ -2,7 +2,7 @@
 
 The Kodigo caption firmware with smaller text (as in [`kodigo_ble_small_text`](../kodigo_ble_small_text/)), plus the **Kodigo logo** and **auto-clear**.
 
-**Status: v0.3, not yet marked tested.**
+**Status: v0.3, tested on hardware 12/26/26.**
 
 | | [`kodigo_ble_small_text`](../kodigo_ble_small_text/) (v0.2) | `kodigo_ble_logo` (v0.3) |
 |---|---|---|

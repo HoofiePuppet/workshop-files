@@ -1,6 +1,6 @@
 /*
   Kodigo BLE captions - ESP32-C3 + 0.96" SSD1306 (128x64 I2C)
-  STATUS: v0.3 logo screen + 10 s auto-clear (12/26/26), not yet tested; v0.2 small text tested 12/26/26; v0.1 tested 12/22/26 (ESP32 package 3.3.13; 4.x needs a rewrite).
+  STATUS: v0.3 logo screen + 10 s auto-clear, tested on hardware 12/26/26; v0.2 small text tested 12/26/26; v0.1 tested 12/22/26 (ESP32 package 3.3.13; 4.x needs a rewrite).
   Receives lines from the Kodigo app over Bluetooth (Nordic UART):
     C:<text>  finished caption     P:<text>  line still being spoken     X:  clear
   Wiring: GND-GND, VCC-3V3, SCL-GPIO9, SDA-GPIO8

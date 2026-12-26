@@ -2,7 +2,7 @@
 
 The same Kodigo caption firmware as [`kodigo_ble`](../kodigo_ble/), with **smaller text** so more of each line stays in view.
 
-**Status: v0.2, not yet tested on hardware.**
+**Status: v0.2, tested on hardware 12/26/26.**
 
 | | [`kodigo_ble`](../kodigo_ble/) (v0.1) | `kodigo_ble_small_text` (v0.2) |
 |---|---|---|
@@ -10,7 +10,7 @@ The same Kodigo caption firmware as [`kodigo_ble`](../kodigo_ble/), with **small
 | Characters per line | about 15 | about 18 |
 | Text position | from the top edge | moved down 6 px |
 | Lines | 4 | 4 |
-| Tested | Yes, 12/22/26 | Not yet |
+| Tested | Yes, 12/22/26 | Yes, 12/26/26 |
 
 Bluetooth, wiring and the app are unchanged. To fine-tune, edit `FONT`, `TOP` or `MARGIN` near the top of the sketch.
 

@@ -16,7 +16,13 @@
 
 *AI-generated concept image, not an actual build.*
 
-## Build it (Part 1)
+## Build it: start here
+
+**[The complete A-to-Z Builder's Guide (PDF)](Kodigo-Complete-Build-Guide.pdf)**: parts list, printing, scoring jig, film, test rig, wiring, inserts, assembly, firmware and app, in one place. It replaces the separate guides below for building V1.
+
+- Videos: [Part 1](https://youtu.be/GRgBixULa-w) · [Part 2, going cordless](https://youtu.be/moO4y76LKJs)
+
+## Older guides (Part 1, USB power)
 
 - **[Build video](https://youtu.be/GRgBixULa-w)**
 - **[Simple picture guide (PDF)](Kodigo-Build-Guide-Part1.pdf)** · [text version](Kodigo-Build-Guide-Part1.md)

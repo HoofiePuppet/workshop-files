@@ -1,5 +1,7 @@
 # Kodigo — Bill of Materials
 
+> **The current V1 parts list is in section 1 of [Kodigo-Complete-Build-Guide.pdf](Kodigo-Complete-Build-Guide.pdf).** The list below is the older planning sheet.
+
 **Status:** Planning · **Updated:** 2026-11-21 (parts chosen, KD-01 + KD-05 designed, KD-06 bracelet added)
 Sourcing: Shopee / Lazada PH. Prices are rough estimates; check current listings.
 Search terms are what to type into Shopee or Lazada.

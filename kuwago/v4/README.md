@@ -8,6 +8,7 @@ Homemade 3D printed night vision goggles on a Raspberry Pi 3 B+ with a phone pow
 - **Build video:** https://youtu.be/IcA1pxQUzWY
 - **Build guide (PDF):** [Kuwago-Build-Guide-v4.0.pdf](Kuwago-Build-Guide-v4.0.pdf)
 - **On the BBS:** https://hoofiepuppet.neocities.org/kuwago.html
+- **Pi install script:** [kuwago-v4-install.sh](kuwago-v4-install.sh), run with `sudo bash kuwago-v4-install.sh`
 
 ## STL files (`stl/`)
 | File | Qty | Material |

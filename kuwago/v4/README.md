@@ -16,6 +16,7 @@ Homemade 3D printed night vision goggles on a Raspberry Pi 3 B+ with a phone pow
 | v4-03-brow-strip, kw-12-logo-chip | 1 each | green PETG (chip: filament change) |
 | v4-04-camera-bar, v4-05-screen-frame, v4-06-lens-plate | 1 each | PETG |
 | v4-07-lens-ring-x2 | 2 | PETG |
+| v4-08-button-plunger, v4-09-button-keeper | 1 each | PETG |
 | v4-11-face-pad-frame, v4-12-face-cushion | 1 each | PETG |
 | v4-13-acrylic-jig | optional | PETG or PLA |
 | v4-14-frame-bar-top, v4-15-frame-bar-bottom | 1 each | PETG |
@@ -26,7 +27,7 @@ Homemade 3D printed night vision goggles on a Raspberry Pi 3 B+ with a phone pow
 | v4-coupon-adapter, v4-coupon-sd | optional test prints | PETG |
 
 v4-10-grommet-TPU is retired (not used in v4.0).
-The button plunger (v4-08) and keeper (v4-09) will be added.
+
 
 Files are in print orientation, no supports. Screws: 10 x M3 x 6.
 

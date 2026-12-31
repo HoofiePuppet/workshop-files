@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Saksi - draft 1 case (fit mock-up). (c) 2026 Hoofie Puppet, CC BY-NC-SA 4.0. All sizes in mm: edit, then run.
-pip install manifold3d trimesh numpy"""
+pip install manifold3d trimesh numpy matplotlib"""
 import numpy as np, trimesh, manifold3d as m
+from matplotlib.textpath import TextPath
+from matplotlib.font_manager import FontProperties
 
 # ---- SETTINGS (only SENSOR_W/L come from a listing; the rest are placeholders) ----
 SENSOR_W, SENSOR_L, SENSOR_T = 27.0, 37.0, 1.6
@@ -15,6 +17,8 @@ STRAP_W  = 22.0
 USB_W, USB_H = 9.8, 4.0
 BTN_XY   = (-9.0, 8.0)
 LED_XY   = (9.0, 6.0)
+CHIP_W, CHIP_L, CHIP_T, CHIP_RAISE, CHIP_GAP = 24.0, 20.0, 1.0, 0.5, 0.15
+CHIP_Y   = -7.0    # chip centre, below the button and light
 LUG_H    = 12.0    # how high the lug curve starts on the case wall
 
 IW = SENSOR_W + 2*CLR + 2*SIDE
@@ -95,6 +99,24 @@ def logo():   # eye + three vapor dots, drawn as seen on the worn watch
         eye += circ(x,y,d/2)
     return eye.mirror([1,0])            # the lid is modelled face down
 
+def word(text, cap):   # bold lettering as a flat shape, centred, cap = letter height in mm
+    tp = TextPath((0,0), text, size=cap/0.729, prop=FontProperties(family="DejaVu Sans", weight="bold"))
+    cs = m.CrossSection()
+    for p in tp.to_polygons():
+        q = p[:-1]
+        if np.sum(q[:,0]*np.roll(q[:,1],-1) - np.roll(q[:,0],-1)*q[:,1]) < 0: q = q[::-1]
+        c = m.CrossSection([q.tolist()]); cs = (cs - c) + (c - cs)      # even-odd fill keeps letter holes
+    x0,y0,x1,y1 = cs.bounds()
+    return cs.translate([-(x0+x1)/2, -(y0+y1)/2])
+
+def chip_art():
+    eye = logo().mirror([1,0]).translate([0,0.6]).scale([0.45,0.45]).translate([0,4.31])
+    return eye + word("SAKSI",3.8).translate([0,-3.55]) + word("PULSO",3.2).translate([0,-7.85])
+
+def logo_chip():   # print flat; change filament at CHIP_T for the raised art
+    c = rbox(CHIP_W, CHIP_L, 0, CHIP_T, 3.0)
+    return c + m.Manifold.extrude(chip_art(), CHIP_RAISE+0.1).translate([0,0,CHIP_T-0.1])
+
 def lid():   # modelled print-side down: z=0 is the outside face
     l = rbox(OW,OL,0,LID,3.5)
     mir = lambda p: (-p[0], p[1])                           # flips over onto the base
@@ -105,13 +127,13 @@ def lid():   # modelled print-side down: z=0 is the outside face
     l -= cyl(bx,by,-1,LID+1,4.2)
     lx,ly = mir(LED_XY)
     l -= cyl(lx,ly,-1,LID+1,3.2)
-    l -= m.Manifold.extrude(logo(), 1.4).translate([0,0,-1.0])   # 0.4 deep recess
+    l -= rbox(CHIP_W+2*CHIP_GAP, CHIP_L+2*CHIP_GAP, -1, CHIP_T, 3.0+CHIP_GAP).translate([0,CHIP_Y,0])   # logo chip pocket
     return l
 
 def button_cap(): return cyl(0,0,0,0.8,5.6) + cyl(0,0,0.7,0.8+LID+1.2,3.8)
 def light_pipe(): return cyl(0,0,0,0.8,4.4) + cyl(0,0,0.7,0.8+LID+2.0,3.0)
 
-parts = dict(base=base(), tray=tray(), lid=lid(), button_cap=button_cap(), light_pipe=light_pipe())
+parts = dict(base=base(), tray=tray(), lid=lid(), button_cap=button_cap(), light_pipe=light_pipe(), logo_chip=logo_chip())
 if __name__ == "__main__":
     for name,p in parts.items():
         mesh = p.to_mesh()

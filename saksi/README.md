@@ -52,6 +52,13 @@ Whether a sensor on the wrist can pick up alcohol through skin with these parts 
 
 Copy each unit's CSV over USB and drop both into one offline web page that checks the codes and merges them by time. A spike in the air with a flat wrist reading suggests a source in the car. It does not prove anyone had not been drinking.
 
+## Design rules (for the firmware, the log viewer and later drafts)
+
+1. Log temperature and humidity in their own columns. Never use them to correct the alcohol number.
+2. Show no BAC figure and no "intoxicated" or "OK" verdict, only the raw reading.
+3. No spring or pad that presses the Pulso sensor against the skin.
+4. Saksi Air makes no breath-alcohol estimate and never locks out or controls a vehicle.
+
 ## Pulso printed parts (`stl/`, draft 1)
 
 | Part | Qty | Print |

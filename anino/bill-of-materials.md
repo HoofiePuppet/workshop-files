@@ -25,7 +25,7 @@ two legs and the hood).
 | Battery charger for the pack | Power trunk | 1 | $15 | $15 |  | `12.6V 3S lithium battery charger` |
 | Main fuse and holder (15 A) | Power trunk | 1 | $4 | $4 |  | `blade fuse holder 15A` |
 | Silicone wire, 18 AWG power and 24 AWG signal | Power trunk | 1 | $25 | $25 | Thin 12 V trunk along the suit | `silicone wire 18AWG 24AWG kit` |
-| Loose non-stretch coverall, light color | Suit | 1 | $25 | $25 | Cut into sections | `cotton coverall overall loose` |
+| Loose non-stretch coverall, light to mid-gray | Suit | 1 | $25 | $25 | Cut into sections. Suit color changes how the gaps between pixels look, so test a dark one too | `cotton coverall overall loose` |
 | Separable zippers (per joint) | Suit | 7 | $3 | $21 | Shoulders, hips, hood and torso front/back | `separable open end zipper` |
 | White diffusion fabric (per meter) | Suit | 2 | $3 | $6 | Softens the pixels | `white ripstop nylon fabric` |
 | Mesh fabric | Suit | 1 | $8 | $8 | Underarms, back and face | `polyester mesh fabric` |
